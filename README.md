@@ -27,7 +27,7 @@ Same flags, same output, same results: up to **10× faster** than stock ffuf on 
 
 This project is a port of **[ffuf](https://github.com/ffuf/ffuf)** by **[Joona Hoikkala (@joohoi)](https://github.com/joohoi)** and the [ffuf contributors](https://github.com/ffuf/ffuf/graphs/contributors). Every flag, the output formats, the matcher and filter semantics, autocalibration, FFUFHASH, pre/postflight requests and the interactive console come from their design. If ffuf has helped you find bugs, [star it](https://github.com/ffuf/ffuf) and consider [sponsoring the author](https://github.com/sponsors/joohoi).
 
-rusty-ffuf ports ffuf at commit [`8d65e03`](https://github.com/ffuf/ffuf/commit/8d65e03). It is an independent project, not affiliated with or endorsed by the ffuf maintainers, and released under the same MIT license.
+rusty-ffuf ports ffuf at commit [`8d65e03`](https://github.com/ffuf/ffuf/commit/8d65e03) (v2.3.0 + 7 commits). It is an independent project, not affiliated with or endorsed by the ffuf maintainers, and released under the same MIT license.
 
 ---
 
@@ -46,6 +46,19 @@ rusty-ffuf ports ffuf at commit [`8d65e03`](https://github.com/ffuf/ffuf/commit/
 > **The honest footnote.** Most of the gap against *stock* ffuf comes from one line: ffuf waits on a 1 µs `time.Ticker` before every request, even when `-rate` isn't set. On Windows that caps it at roughly 4,400 req/s. With that line patched, Go ffuf reaches similar throughput (and wins on the 1M-word run). There, rusty-ffuf's edge is efficiency: **about half the CPU and less than half the memory** for the same work. The bench repo publishes both comparisons.
 
 ## Install
+
+### Download (Windows x64)
+
+Grab `rusty-ffuf_0.1.0_windows_amd64.zip` from the [latest release](https://github.com/mahbub2649/rusty-ffuf/releases/latest), check it against `checksums.txt`, unzip, and run:
+
+```cmd
+certutil -hashfile rusty-ffuf_0.1.0_windows_amd64.zip SHA256
+ffuf.exe -V
+```
+
+Only a Windows build is published for now. On Linux or macOS, build from source.
+
+### Build from source
 
 ```bash
 git clone https://github.com/mahbub2649/rusty-ffuf

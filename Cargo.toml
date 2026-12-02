@@ -1,6 +1,6 @@
 [package]
 name = "ffuf"
-version = "2.2.0"
+version = "0.1.0"
 edition = "2021"
 description = "Fuzz Faster U Fool - a Rust port of ffuf"
 license = "MIT"

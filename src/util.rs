@@ -6,7 +6,7 @@
 use rand::Rng;
 use std::path::Path;
 
-pub const VERSION: &str = "2.2.0-rust";
+pub const VERSION: &str = "0.1.0-rusty";
 
 pub fn version() -> &'static str {
     VERSION
