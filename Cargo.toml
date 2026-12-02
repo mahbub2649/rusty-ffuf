@@ -1,0 +1,51 @@
+[package]
+name = "ffuf"
+version = "2.2.0"
+edition = "2021"
+description = "Fuzz Faster U Fool - a Rust port of ffuf"
+license = "MIT"
+repository = "https://github.com/mahbub2649/rusty-ffuf"
+readme = "README.md"
+keywords = ["fuzzing", "security", "web", "ffuf", "pentest"]
+
+[[bin]]
+name = "ffuf"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal", "io-util"] }
+tokio-util = "0.7"
+hyper = { version = "1", features = ["client", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "http2", "tokio"] }
+http = "1"
+http-body-util = "0.1"
+bytes = "1"
+tower-service = "0.3"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-pki-types = "1"
+flate2 = "1"
+brotli = "8"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = "0.8"
+base64 = "0.22"
+md-5 = "0.10"
+sha1 = "0.10"
+sha2 = "0.10"
+hex = "0.4"
+chrono = "0.4"
+scraper = "0.20"
+url = "2"
+rand = "0.8"
+dirs = "5"
+pin-project-lite = "0.2"
+memchr = "2"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
